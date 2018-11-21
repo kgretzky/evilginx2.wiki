@@ -5,12 +5,10 @@ Phishlets are configuration files in YAML format. If you need to get familiar wi
 Used for storing general phishlet information.
 
 ```
-name: 'linkedin'
 author: '@mrgretzky'
 min_ver: '2.2.0'
 ```
 
-* `name` *(string)*: Name of the phishlet *(has to be unique)*
 * `author` *(string)*: Handle or name of the creator.
 * `min_ver` *(string)*: What is the minimum version of Evilginx that this phishlet will be compatible with.
 
@@ -203,3 +201,28 @@ landing_path:
 ```
 
 * *(string array)*: URL paths to login pages.
+
+## force_post
+
+This section let's you define what POST arguments you want to add to an existing POST requests, in transmission. This is useful to force phished users to authenticate with "Remember Me" option enabled, even though they explicitly left the checkboxes unticked on the login form.
+
+```
+force_post:
+  - path: '/sessions'
+    search:
+      - {key: 'session\[user.*\]', search: '.*'}
+      - {key: 'session\[pass[a-z]{4}\]', search: '.*'}
+    force:
+      - {key: 'remember_me', value: '1'}
+    type: 'post'
+```
+
+* `path` *(regexp)*: Regular expression to match the URL path the intercepted POST request will be sent to.
+
+* `search`: Trigger POST arguments. **ALL** of the defined here POST arguments must be present in the POST request, for the POST arguments to be inserted or replaced.
+  * `key` *(regexp)*: Regular expression to match the POST argument key.
+  * `search` *(regexp)*: Regular expression to match the POST argument value.
+* `force`: List of POST arguments to insert or replace in intercepted POST request.
+  * `key` *(string)*: Name of the POST argument.
+  * `value` *(string)*: Value of the POST argument.
+* `type` *(string)*: Type of the POST request to handle. Currently only `post` is supported.
