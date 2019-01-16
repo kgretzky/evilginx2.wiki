@@ -192,7 +192,7 @@ auth_urls:
 
 When user is redirected to `https://phishdomain.com/admin`, `https://phishdomain.com/admin/profile` or `https://phishdomain.com/admin/settings`, session capture will be considered successful.
 
-## landing_path
+## landing_path (deprecated)
 
 Defines an array of URL landing paths for the generated phishing URLs. You need to enter the path to the login page, here.
 
@@ -202,6 +202,16 @@ landing_path:
 ```
 
 * *(string array)*: URL paths to login pages.
+
+## login (new in 2.3.0)
+
+Defines the `domain` and `path` where the login page on the phished website resides.
+
+```
+login:
+  domain: 'www.linkedin.com'
+  path: '/uas/login'
+```
 
 ## force_post
 
@@ -219,7 +229,6 @@ force_post:
 ```
 
 * `path` *(regexp)*: Regular expression to match the URL path the intercepted POST request will be sent to.
-
 * `search`: Trigger POST arguments. **ALL** of the defined here POST arguments must be present in the POST request, for the POST arguments to be inserted or replaced.
   * `key` *(regexp)*: Regular expression to match the POST argument key.
   * `search` *(regexp)*: Regular expression to match the POST argument value.
@@ -227,3 +236,31 @@ force_post:
   * `key` *(string)*: Name of the POST argument.
   * `value` *(string)*: Value of the POST argument.
 * `type` *(string)*: Type of the POST request to handle. Currently only `post` is supported.
+
+## js_inject
+
+This section defines all Javascript scripts that you want to inject into proxied pages. Every script can be customized with `{var_name}` variable parameters, which later can be set to different values in each created `lure`.
+
+```
+js_inject:
+  - trigger_domains: ["www.linkedin.com"]
+    trigger_paths: ["/uas/login"]
+    trigger_params: ["email"]
+    script: |
+      function lp(){
+        var email = document.querySelector("#username");
+        var password = document.querySelector("#password");
+        if (email != null && password != null) {
+          email.value = "{email}";
+          password.focus();
+          return;
+        }
+        setTimeout(function(){lp();}, 100);
+      }
+      setTimeout(function(){lp();}, 100);
+```
+
+* `trigger_domains` *(string array)*: All hostnames on which the injection will trigger.
+* `trigger_paths` *(regexp array)*: Regular expressions for all URL paths that will trigger the injection.
+* `trigger_params` *(string array)*: Injection will trigger only if the following parameters are defined in a `lure`.
+* `script` *(string)*: Javascript code that will be injected right before the `</body>` tag.
