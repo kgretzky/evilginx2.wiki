@@ -28,7 +28,7 @@ proxy_hosts:
 * `domain` *(string)*: Base domain of the legitimate website to proxy the traffic for.
 * `session` *(bool)*: Set this parameter to `true` for hosts that handle main website HTML content and which have their hostname visible in the browser's URL bar. Setting this to `true` for specific host will make sure that this host's responses will contain session cookies, credentials and other data worth capturing. If it is a host serving static content (e.g. javascript), you can safely set this parameter to `false`.
 * `is_landing` *(bool)*: If set to `true` this host will be used for generating phishing URLs. Set it to `true` only for one host that will be used with a phishing lure URL.
-* `auto_filter` *(bool)*: If set to `true` (default) proxy with try to automatically create required `sub_filters` for this host, without the need to specify them manually.
+* `auto_filter` *(bool)* (NEW): If set to `true` (default) proxy with try to automatically create required `sub_filters` for this host, without the need to specify them manually.
 
 ## sub_filters
 
@@ -203,7 +203,7 @@ landing_path:
 
 * *(string array)*: URL paths to login pages.
 
-## login (new in 2.3.0)
+## login (NEW)
 
 Defines the `domain` and `path` where the login page on the phished website resides.
 
@@ -237,7 +237,7 @@ force_post:
   * `value` *(string)*: Value of the POST argument.
 * `type` *(string)*: Type of the POST request to handle. Currently only `post` is supported.
 
-## js_inject
+## js_inject (NEW)
 
 This section defines all Javascript scripts that you want to inject into proxied pages. Every script can be customized with `{var_name}` variable parameters, which later can be set to different values in each created `lure`.
 
