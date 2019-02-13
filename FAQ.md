@@ -9,3 +9,5 @@ LetsEncrypt is not able to contact your server for verification of domain owners
 3. Change option for the domain to use `Custom Nameservers` and set the nameserver names to `ns1.mydomain.com` and `ns2.mydomain.com`.
 
 Now Evilginx server will properly respond to any DNS requests coming from the outside and will handle the resolution of any subdomains that you need to manage for your phishlets.
+
+If you want to test Evilginx locally, run it with `-developer` parameter. Then after you set up the phishlet you want to test, get the hosts entries with `phishlets get-hosts <phishlet_name>` and add the output to your `/etc/hosts` file. This will route the hostnames to your local machine.
