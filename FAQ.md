@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-### Unable to retrieve certificates from LetsEncrypt / Error 400 / Timeout error (likely firewall problem)
+### Unable to retrieve certificates from LetsEncrypt / Error 403 / Timeout error (likely firewall problem)
 
 LetsEncrypt is not able to contact your server for verification of domain ownership.
 
