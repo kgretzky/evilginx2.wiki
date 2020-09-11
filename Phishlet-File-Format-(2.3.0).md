@@ -54,6 +54,7 @@ sub_filters:
 * `replace` *(string)*: String that will replace all occurences of strings matching the `search` regexp. If regexp groups were defined in `search` field, refer to them here with e.g. `${1}` where `1` is the group index. See below the list of supported auto-fill variables which you can use.
 * `mimes` *(string array)*: Filtering will only trigger for response packets which `Content-Type` header value equal to any of the MIME types defined here.
 * `redirect_only` *(bool)* *optional*: If `true` indicates that the filter will trigger only if redirection URL was specified when generating a phishing URL.
+* `with_params` *(string array)*: Only enable this filter if all of the following custom parameters were delivered with the phishing URL.
 
 #### auto-fill variables
 
